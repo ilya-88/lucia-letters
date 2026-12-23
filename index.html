@@ -60,8 +60,8 @@ function landscape(){
  <path d="M0 350Q88 371 184 356T400 348V380H0" fill="var(--paper)"/></svg>`
 }
 
-const sections=['Гигиена','Уборка и быт','Книги','Спорт и закаливание','Семья и детство','Переписка и поддержка','Споры и доверие','Обещания и помощь']
-const questions=`Как часто вы чистите зубы?
+const sections=['Гигиена','Уборка и быт','Книги','Спорт и закаливание']
+const questions=`Как часто вы чистите зубы?|Три раза в день и чаще|Два раза в день|Один раз в день|Через день|Два-три раза в неделю|Один раз в неделю|Реже раза в неделю|Не чищу
 Как часто вы принимаете душ?
 Используете ли вы влажную туалетную бумагу?|Да|Нет|Использую биде
 Вы сами убираетесь дома?|Да|Нет
@@ -148,84 +148,9 @@ function demo(){
  sample=true
 }
 const sportsDetails = [12,13]
-const groups=[[1,2,3],[4,5,6,7],[8,9,10],[11,12,13,14],[],[],[],[]]
-const conditions={},captions={},hints={}
-const yes=n=>()=>answers[n]==='Да'
-conditions[5]=yes(4)
-conditions[9]=yes(8)
-conditions[12]=conditions[13]=yes(11)
-function add(group,line,when,caption,after){
- const id=questions.push(line.split('|'))
- optional.add(id)
- if(when)conditions[id]=when
- if(caption)captions[id]=caption
- const list=groups[group]
- if(after)list.splice(list.indexOf(after)+1,0,id)
- else list.push(id)
- return id
-}
-const family=add(4,'С кем вы росли большую часть детства?|С обоими родителями|С мамой|С отцом|По очереди у родителей|С другими близкими|В других условиях|В разные годы по-разному',null,'Кто был рядом')
-const lead=add(4,'Кого в семье считали главным?|Маму|Отца|Обоих на равных|Другого человека|Никого не выделяли|Со временем это менялось|Не помню')
-const decide=add(4,'Вспомните важное решение в семье. За кем осталось последнее слово?|За мамой|За отцом|Решали вместе|За другим человеком|Не помню')
-const roles=add(4,'Как распределялись решения в вашей семье?',()=>['Маму','Отца'].includes(answers[lead])&&['За мамой','За отцом','Решали вместе'].includes(answers[decide])&&questions[lead-1].indexOf(answers[lead])!==questions[decide-1].indexOf(answers[decide]))
-hints[roles]='В одном случае решение мог принять другой человек. Оба ответа можно оставить.'
-for(const [parent,to,who,withWhom,about] of [['маме','маме','маму','мамой','о маме'],['папе','отцу','отца','отцом','об отце']]){
- const attitude=add(4,'Как вы сейчас относитесь к '+to+'?',null,'О '+parent)
- hints[attitude]='Любой вопрос можно пропустить, в том числе если вы не знали этого родителя.'
- add(4,'Уважаете ли вы '+who+'?|Да|Нет|В чём-то да, в чём-то нет|Трудно ответить')
- add(4,'Скучаете ли вы по '+to+'?|Часто|Иногда|Нет|Трудно ответить')
- const warm=add(4,'Можете вспомнить что-то хорошее из детства, связанное с '+withWhom+'?|Да|Нет|Сейчас не могу вспомнить')
- add(4,'Что вам особенно запомнилось '+about+' в тот момент?',yes(warm))
-}
-const days='|Ни одного|1–2 дня|3–4 дня|5–6 дней|Все 7 дней|Не помню'
-add(0,'За последние 7 дней в скольких из них вы чистили зубы хотя бы дважды?'+days,null,null,1)
-add(0,'За последние 7 дней в скольких из них вы принимали душ?'+days,null,null,2)
-add(1,'Когда вы в последний раз сами убирались дома?|Сегодня или вчера|От 2 до 7 дней назад|От 8 до 30 дней назад|Больше месяца назад|Не помню',yes(4),null,5)
-add(1,'Кто обычно берёт на себя уборку дома?',()=>answers[4]==='Нет',null,4)
-add(1,'За последние 7 дней в скольких из них вы заправили кровать сразу после подъёма?'+days,null,null,7)
-add(2,'Какую книгу вы в последний раз открыли для себя и что в ней зацепило?',yes(8),null,9)
-add(2,'Если за последний месяц вы начали читать что-то из своих планов, что это было?',yes(8))
-add(3,'Сколько тренировок у вас было за последние 7 дней?|Ни одной|Одна|Две|Три|Четыре и больше|Не помню',yes(11),null,13)
-add(3,'Когда вы в последний раз закалялись холодной водой?|За последнюю неделю|От 8 до 30 дней назад|Больше 30 дней назад|Не помню',()=>questions[13].slice(1,5).includes(answers[14]))
-const pairs=[]
-function pair(group,title,usual,recent,options,examples,extra='Другой вариант'){
- if(options.split('|').length!==examples.split('|').length)throw Error(title)
- const a=add(group,usual+'|'+options+'|'+extra,null,title)
- const b=add(group,recent+'|'+examples+'|'+extra+'|Такого случая не помню',()=>!!answers[a])
- const differs=()=>answers[a]&&answers[b]&&answers[a]!==mappedAnswer(a,b)&&answers[b]!=='Такого случая не помню'&&![answers[a],answers[b]].includes(extra)
- const c=add(group,'Что лучше описывает вас сейчас?|Мой обычный ответ|Последний случай|Оба варианта бывают часто|Пока трудно сказать',differs)
- hints[c]='В последний раз вы поступили иначе. Это может быть исключением или новой привычкой.'
- pairs.push({title,a,b,c,extra})
-}
-// В каждой паре примеры расположены в том же порядке, что и привычки.
-function mappedAnswer(a,b){
- return questions[a-1][questions[b-1].indexOf(answers[b])]
-}
-pair(5,'Инициатива','Если переписка затихла, а вам хочется её продолжить, что вы обычно делаете?','Вспомните последний раз, когда вам хотелось возобновить переписку после паузы. Что вы сделали?','Пишу сразу, как вспомню|Жду пару дней и пишу|Жду письма от собеседника','Моё письмо ушло в тот же день|Моё письмо ушло через пару дней|Инициатива осталась за собеседником')
-pair(5,'Внимание к собеседнику','Как вы обычно отвечаете на длинное письмо с несколькими темами?','Как вы ответили на последнее такое письмо?','Отвечаю по каждому пункту|Выбираю одну тему и развиваю её|Делюсь похожей историей|Сначала уточняю детали','В ответе были все темы письма|Почти весь ответ был об одной теме|Основой стала моя история|В начале были уточняющие вопросы')
-pair(5,'Поддержка','Близкий человек пишет о неприятности. С чего вы обычно начинаете?','Вспомните последнее такое письмо. Что было в начале вашего ответа?','С тёплых слов|С вопроса о том, что случилось|С предложения помочь делом|С совета|С вопроса, какая поддержка нужна','«Мне очень жаль, я с тобой»|«Расскажешь, что произошло?»|«Давай я приеду и помогу»|«Попробуй вот что»|«Тебя выслушать или что-то подсказать?»')
-const wish=add(5,'Когда вы сами делитесь неприятностью, чего вам хочется в первую очередь?|Тёплых слов|Чтобы меня расспросили|Помощи делом|Совета|Чтобы спросили, что мне нужно|Другого')
-pair(6,'Несогласие','Если вы не согласны с близким человеком, как обычно начинается разговор?','Вспомните последнее разногласие. С чего начался ваш ответ?','С вопроса о его доводах|Со своих аргументов|С предложения взять паузу|С предложения сменить тему','«А почему ты так думаешь?»|«Я вижу это иначе, потому что…»|«Давай вернёмся к этому позже»|«Давай о другом»')
-pair(6,'Собственная ошибка','Когда вы уже после разговора понимаете, что ошиблись в споре, что обычно делаете первым делом?','Когда вы в последний раз обнаружили свою ошибку уже после разговора, что вы сделали?','Самостоятельно возвращаюсь к теме|Говорю об ошибке при следующем разговоре|Исправляю последствия без обсуждения|Оставляю всё как есть','Мне пришлось специально связаться с человеком|Об этом зашла речь при следующем разговоре|Удалось всё исправить без разговора|Всё осталось как было')
-pair(6,'Чужое доверие','Близкий человек рассказал вам что-то личное. Как вы обычно поступаете, если хочется спросить у кого-то совета?','Вспомните последний раз, когда вам хотелось спросить у кого-то совета по такой истории. Как вы поступили?','Оставляю это между нами|Сначала спрашиваю разрешения|Пересказываю без имён и деталей|Обсуждаю с тем, кому доверяю','История осталась между нами|Сначала удалось получить разрешение|В пересказе не было узнаваемых деталей|Обсудили историю с доверенным человеком')
-pair(7,'Договорённости','Если вы понимаете, что опоздаете на встречу, когда обычно предупреждаете?','Вспомните последнее опоздание. Когда вы предупредили человека?','Как только стало понятно|В назначенное время|После вопроса от человека|Объясняю при встрече','Сразу, как стало ясно, что не успеваю|К началу встречи|В ответ на «Ты где?»|Уже при встрече')
-pair(7,'Обещания','Если вы обещали помочь и планы изменились, что обычно делаете?','В последний раз, когда планы помешали выполнить обещание, что вы сделали?','Предлагаю другое время|Ищу замену|Меняю свои планы ради обещания|Сообщаю, что не смогу|Жду, пока меня спросят','«Давай лучше завтра?»|«Поищу, кто сможет вместо меня»|Удалось изменить планы и помочь|«Прости, у меня не получится»|Ответил(а) только после напоминания')
-pair(7,'Помощь близким','Когда близкий человек говорит, что устал и ничего не успевает, что вы обычно делаете?','Вспомните последний такой разговор. Как вы отреагировали?','Беру на себя конкретное дело|Спрашиваю, чем помочь|Даю выговориться|Жду прямой просьбы','Часть дел перешла ко мне|«Что я могу взять на себя?»|Человек выговорился, я слушал(а)|Я ждал(а) просьбы о помощи')
+const groups=[[1,2,3],[4,5,6,7],[8,9,10],[11,12,13,14]]
 function visibleQuestions(group){
- return (group===undefined?groups.flat():groups[group]).filter(n=>!conditions[n]||conditions[n]())
-}
-function clearHidden(){
- for(const n of groups.flat())if(conditions[n]&&!conditions[n]())delete answers[n]
- if(!answers[12]?.includes('Другое'))delete answers.otherSport
-}
-function portrait(){
- const lines=pairs.map(({title,a,b,c,extra})=>{
-  const x=answers[a],y=mappedAnswer(a,b),choice=answers[c]
-  if(!x||!y||[x,y].includes(extra)||answers[b]==='Такого случая не помню')return ''
-  const result=x===y?x:choice===questions[c-1][1]?x:choice===questions[c-1][2]?y:choice===questions[c-1][3]?x+' / '+y:''
-  return result?'<div class="question"><b>'+title+'</b><p>'+escapeText(result)+'</p><small>'+(x===y?'Обычный ответ совпал с последним случаем':'По вашему уточнению')+'</small></div>':''
- }).join('')
- show('Мои привычки',note('Эту сводку видите только вы. Совпадение двух ответов не доказывает их правдивость.')+(lines||'<p>Ответьте на вопросы о привычках и последних случаях в разделах 6–8. Различия можно уточнить.</p>')+(answers[wish]?'<p><b>Какой поддержки мне хочется</b><br>'+escapeText(answers[wish])+'</p>':''))
+ return (group===undefined?groups.flat():groups[group]).filter(n=>!sportsDetails.includes(n)||answers[11]==='Да')
 }
 function answered(n){
  const value=answers[n]
@@ -251,7 +176,7 @@ function auth(){
  return head('Проверка номера','login')+pad(`<h2>Введите код</h2><p>Для номера +7 (000) 000-00-00</p><p class="note">Тестовый код <b>246810</b>. Можно подставить его одной кнопкой.</p><input class="code" id="code" aria-label="Код из SMS" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="······"><div class="error" id="err" role="status"></div>${button('Подставить тестовый код','fill','link')}${button('Продолжить','verify')}${button('Изменить номер','login','link')}`)
 }
 function profile(){
- return head('Моя анкета')+pad(`<h2>${escapeText(account.name||'Давайте знакомиться')}</h2>${item("user","Настройки профиля",escapeText(account.city||"Псевдоним, возраст, город и пол"),"account")}<p class="minor">${sample?'Демо · ':''}Ответов ${total()} из ${visibleQuestions().length}</p><div class="progress"><div style="width:${total()/visibleQuestions().length*100}%"></div></div>${sections.map((s,i)=>item(['shield','home','book','spark','heart','book','shield','heart'][i],s,visibleQuestions(i).filter(answered).length+' из '+visibleQuestions(i).length+(i<2?' · Личное':i>=4?' · По желанию':''),'section:'+i)).join('')}<div class="stack">${button('Мои привычки','portrait','alt')}${button('Как меня видят','preview','alt')}${button('Перейти к подбору','match')}</div>${button('Подтвердить личность','id','link')}`)
+ return head('Моя анкета')+pad(`<h2>${escapeText(account.name||'Давайте знакомиться')}</h2>${item("user","Настройки профиля",escapeText(account.city||"Псевдоним, возраст, город и пол"),"account")}<p class="minor">${sample?'Демо · ':''}Ответов ${total()} из ${visibleQuestions().length}</p><div class="progress"><div style="width:${total()/visibleQuestions().length*100}%"></div></div>${sections.map((s,i)=>item(['shield','home','book','spark'][i],s,visibleQuestions(i).filter(answered).length+' из '+visibleQuestions(i).length+(i<2?' · Только для подбора':''),'section:'+i)).join('')}<div class="stack">${button('Как меня видят','preview','alt')}${button('Перейти к подбору','match')}</div>${button('Подтвердить личность','id','link')}`)
 }
 function quiz(){
  const fields=visibleQuestions(section).map(n=>{
@@ -267,9 +192,9 @@ function quiz(){
   input+='<label class="field">Укажите вид спорта<input data-q="otherSport" maxlength="100" value="'+escapeText(answers.otherSport)+'"></label>'
  }
  const number=visibleQuestions().indexOf(n)+1
- return `${captions[n]?'<h2>'+captions[n]+'</h2>':''}<div class="question"><b>${number}. ${q}</b>${optional.has(n)?'<small> По желанию</small>':''}${multiple?'<div class="quiet">Можно выбрать несколько вариантов</div>':''}${hints[n]?'<p class="minor">'+hints[n]+'</p>':''}${input}</div>`
+ return `<div class="question"><b>${number}. ${q}</b>${optional.has(n)?'<small> По желанию</small>':''}${multiple?'<div class="quiet">Можно выбрать несколько вариантов</div>':''}${input}</div>`
  }).join('')
- const intro=section===4?'Личный раздел. Можно пропустить целиком. Ответы о семье не попадают в сводку и не влияют на подбор.':section>=5?'Сравните привычку с последним случаем. Выберите самый близкий вариант. Эти вопросы можно пропустить.':'Дополнительные вопросы можно пропустить.'
+ const intro=section<2?'Обязательные вопросы. Подробные ответы видны только вам.':''
  return head('Раздел '+(section+1)+' из '+sections.length,'profile')+pad('<h2>'+sections[section]+'</h2>'+note(intro+' В макете используйте вымышленные ответы. Они исчезнут при перезагрузке.')+fields+'<div class="error" id="err"></div><div class="bottom">'+button(section===sections.length-1?'Завершить анкету':'Следующий раздел','next')+button('Вернуться к разделам','profile','link')+'</div>')
 }
 
@@ -409,7 +334,6 @@ document.addEventListener('click',e=>{
  case 'example':demo();person=0;go('match');break
  case 'account':settings();break
  case 'saveAccount':render();break
- case 'portrait':portrait();break
   case 'section':section=Number(k);go('quiz');break
  case 'answer':{
  const n=Number(k),op=questions[n-1][Number(j)+1]
@@ -421,12 +345,12 @@ document.addEventListener('click',e=>{
   answers[n]=[...values]
   if(n===12&&!values.has('Другое'))delete answers.otherSport
  }else{
-  if(optional.has(n)&&answers[n]===op)delete answers[n]
-  else answers[n]=op
-  for(const {a,b,c} of pairs)if(n===a||n===b)delete answers[c]
-  if(n===lead||n===decide)delete answers[roles]
+  answers[n]=op
+  if(n===11&&op==='Нет'){
+   for(const id of sportsDetails)delete answers[id]
+   delete answers.otherSport
+  }
  }
- clearHidden()
  sample=false
  render(true);break}
  case 'next':
