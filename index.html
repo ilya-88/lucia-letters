@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Люция · Макет приложения</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242b43;font:16px/1.45 'Segoe UI',Arial,sans-serif;background:radial-gradient(ellipse at 68% 34%,#fefbf5,transparent 55%),#e4e6ed}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #cc823e;outline-offset:3px}button:hover{filter:brightness(.93)}svg{vertical-align:middle;flex-shrink:0}.ico{width:21px;height:21px}h1,h2,h3,p{margin:0}h1,h2,.literary{font-family:Georgia,'Times New Roman',serif;font-weight:400}h1{font-size:38px;line-height:1.04;letter-spacing:-1.3px}h2{font-size:31px;line-height:1.1;letter-spacing:-.7px}h3{font-size:17px}p{margin:10px 0}.desk{min-height:100dvh;display:flex;justify-content:center;align-items:center;gap:clamp(50px,9vw,144px);padding:24px}
+aside{width:292px}.brand{display:flex;align-items:center;gap:13px;font:34px Georgia}.badge{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:#22304e}.over{letter-spacing:1.8px;font-size:11px;text-transform:uppercase;font-weight:700;color:#64687c;margin:34px 0 12px}.route{display:flex;gap:13px;width:100%;text-align:left;padding:12px 15px;border-radius:14px;align-items:center;font-size:16px;margin:3px 0}.route.on{background:#fffaf4;box-shadow:0 6px 25px #2833560c;font-weight:600}.route.on svg{color:#ac4539}.route small{margin-left:auto}.asidefoot{border-top:1px solid #202b4326;margin-top:24px;padding-top:16px;color:#565e74;font-size:14px}.asidefoot button{font-weight:600;text-decoration:underline;text-underline-offset:4px;margin:6px 13px 10px 0}
+.phone{--paper:#fffbf5;--ink:#202a44;--sub:#626578;--red:#a03e39;--line:#dedbd9;--btn:#253452;--btntext:white;--panel:#f4efe9;--tint:#f5e4db;--tile:#fff;--sky:#272f57;position:relative;background:var(--paper);color:var(--ink);height:min(880px,94dvh);min-height:610px;width:412px;display:flex;flex-direction:column;border:8px solid #202334;box-shadow:0 24px 70px #1c22383b,0 0 0 2px #8a8c97;border-radius:46px;overflow:hidden}
+.phone.dark{color-scheme:dark;--paper:#181e30;--ink:#fff5e6;--sub:#bec3d5;--red:#ffab94;--line:#42485a;--btn:#f4b39d;--btntext:#281c28;--panel:#242d44;--tint:#44303c;--tile:#20283d}
+#view{flex:1;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}#view::-webkit-scrollbar{display:none}.pad{padding:10px 23px 26px}.bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:11px 15px;background:var(--paper);min-height:60px;font-size:15px;font-weight:600}.iconbtn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--panel)}.scene{display:block;width:100%;height:auto}.hero{position:relative;background:var(--sky);color:#fff7e6}.word{position:absolute;top:12%;text-align:center;width:100%;font-size:49px;letter-spacing:-1px}.welcome{display:flex;min-height:100%;flex-direction:column}.intro{padding:18px 26px 23px;text-align:center;display:flex;flex-direction:column;justify-content:center;flex:1}.intro h1{font-size:33px}.intro p{margin:14px 0 20px;font-size:16px}.minor,small{font-size:14px;color:var(--sub);line-height:1.45}.main,.alt,.link{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:16px;width:100%;min-height:51px;font-weight:600;font-size:16px;padding:12px 10px}.main{background:var(--btn);color:var(--btntext)}.alt{background:var(--panel)}.link{color:var(--red);font-size:15px}.main:disabled{opacity:.5;cursor:default}.stack{display:grid;gap:12px;margin:17px 0}.spread,.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.row{flex-wrap:wrap}.item{width:100%;display:flex;align-items:center;gap:12px;padding:16px 0;text-align:left;border-bottom:1px solid var(--line)}.item>span:nth-child(2){flex:1;min-width:0}.item small{display:block;margin-top:3px}.item .ico:last-child{width:18px}.avatar{display:grid;place-items:center;border-radius:50%;width:46px;height:46px;background:var(--tint);color:var(--red);flex-shrink:0}.avatar .ico{width:24px;height:24px}.card{padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--tile);margin:14px 0;overflow-wrap:anywhere}.letter{font:20px/1.49 Georgia,serif;letter-spacing:.03px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.card .letter{margin:15px 0 6px}.label{font-size:13px;letter-spacing:1.25px;text-transform:uppercase;color:var(--red);font-weight:650;margin:17px 0 9px}.note{font-size:14px;background:var(--panel);padding:14px;border-radius:14px;margin:15px 0;line-height:1.46}.note svg{margin-right:5px;width:17px}
+input:not([type=checkbox]),textarea,select{width:100%;background:var(--tile);border:1px solid var(--line);border-radius:13px;padding:13px;margin:6px 0;outline-color:var(--red)}textarea{resize:vertical;min-height:98px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--red);flex-shrink:0}.field{display:block;margin:14px 0;font-size:15px;font-weight:600}.field input,.field select{font-weight:400;font-size:16px}.check{display:flex;gap:9px;align-items:flex-start;margin:12px 0;font-size:15px}.check input{margin:2px 0}.chip{padding:9px 13px;border-radius:18px;border:1px solid var(--line);font-size:14px;text-align:left}.chip.chosen{color:var(--btntext);background:var(--btn);border-color:transparent}.switch{width:43px;height:26px;background:var(--sub);border-radius:16px;padding:3px}.switch:before{content:'';display:block;width:20px;height:20px;border-radius:50%;background:white}.switch[aria-checked=true]{background:#327359}.switch[aria-checked=true]:before{margin-left:auto}footer{display:flex;background:var(--paper);border-top:1px solid var(--line);padding:10px 5px max(11px,env(safe-area-inset-bottom))}footer:empty{display:none}footer button{flex:1;color:var(--sub);font-size:12px;display:grid;justify-items:center;gap:4px}footer .active{color:var(--red);font-weight:bold}footer .ico{width:23px;height:23px}.smallscene{height:112px;overflow:hidden;border-radius:16px;margin-bottom:16px}.smallscene svg{transform:translateY(-46%)}.code{letter-spacing:8px;font-size:26px;text-align:center}.progress{background:var(--line);border-radius:5px;height:5px;overflow:hidden;margin:13px 0 20px}.progress div{background:var(--red);height:100%}.error{color:var(--red);font-size:14px}.question{padding:16px 0;border-bottom:1px solid var(--line)}.question .row{margin-top:12px;gap:7px}.bottom{margin-top:20px}.mine{background:var(--panel)}.quiet{font-size:13px;color:var(--sub)}.mobile{display:none}dialog{border:none;border-radius:24px;width:min(620px,93vw);max-height:88dvh;background:#fffcf6;color:#242b43;padding:25px;line-height:1.55}dialog::backdrop{background:#10182a99}dialog a{color:#84403d}dialog h3{margin:22px 0 8px}dialog .iconbtn{background:#eee9e5;flex-shrink:0}dialog .main{background:#243350;color:white}.stamp{border:2px dashed #bb8b74;padding:7px;border-radius:6px;color:var(--red)}.stamp svg{width:29px;height:29px}.sign{font:italic 23px Georgia;color:var(--red)}.demo{font-size:12px;color:var(--sub);text-align:center;margin:10px 0}
+@media(max-height:790px) and (min-width:761px){.hero .scene{height:310px;object-fit:cover}.intro{padding:14px 24px}.intro p{margin:10px 0}.desk{padding:12px}.route{padding:9px 14px}.over{margin-top:20px}}
+@media(max-width:760px){.desk{padding:0;display:block}.phone{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}aside{display:none}.mobile{display:grid;position:absolute;right:13px;bottom:78px;background:var(--paper);box-shadow:0 1px 10px #0002;z-index:4}.phone.auth .mobile{bottom:auto;top:13px}.phone.auth .bar{padding-right:62px}.hero .scene{height:min(47dvh,410px);width:100%}.intro{padding:16px 23px}.intro h1{font-size:32px}.word{font-size:43px}.intro p{margin:12px 0 16px}.phone:not(.auth) .mobile{display:none}.pad{padding-bottom:32px}}
+</style></head>
+<body><main class="desk"><aside><div class="brand"><div class="badge" id="brand"></div>Люция</div><div class="over">Экраны приложения</div><nav id="routes"></nav><div class="asidefoot">Интерактивный макет · Android<br>Все собеседники вымышлены.<br><button data-a="plan">Что подключить</button><button data-a="reset">Сбросить</button></div></aside>
+<section class="phone auth" id="phone"><button class="mobile iconbtn" aria-label="Меню макета" data-a="menu">•••</button><div id="view"></div><footer id="tabs"></footer></section></main>
+<dialog id="modal"></dialog>
+<script>
+const $ = id => document.getElementById(id)
+const paths = {
+ mail:'M3 5h18v14H3z M3 6l9 7 9-7', pen:'M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4 M4 20h15',
+ home:'M3 10l9-7 9 7v11h-6v-8H9v8H3z',user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0',
+ lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3', right:'M9 5l7 7-7 7',back:'M19 12H5m7-7-7 7 7 7',
+ spark:'M10 3Q10 11 2 12Q10 13 10 21Q11 13 18 12Q11 11 10 3 M19 2v6 M16 5h6',
+ phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2 M11 18h2',close:'M5 5l14 14 M19 5L5 19',
+ shield:'M12 2l8 3v6q0 7-8 11Q4 18 4 11V5z M8 12l3 3 5-6',moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+ book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',check:'M4 12l5 5 11-11', pin:'M19 10q0 5-7 12Q5 15 5 10a7 7 0 1 1 14 0 M14 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ photo:'M3 4h18v16H3z M3 16l5-5 5 5 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+ heart:'M12 21L3 12C-2 4 8 1 12 7c4-6 14-3 9 5z',gear:'M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2M16 8l2-2 M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+}
+const icon = name => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'
+function landscape(){
+ let stars='', buildings='', lights=''
+ for(let i=1;i<=53;i++){
+   const x=(i*167)%400, y=(i*i*73)%220
+   stars+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%4===0?1.4:.75)+'" fill="#fff3cd" opacity=".8"/>'
+ }
+ for(let i=0;i<20;i++){
+   const x=i*22-10, y=263-(i*17%43)
+   buildings+='<path d="M'+x+' 278V'+y+'l11-8 11 8V278" fill="'+(i%2?'#4a4771':'#363b64')+'"/>'
+   for(let j=0;j<6;j++)if((i+j)%3)buildings+='<rect x="'+(x+4+j%2*10)+'" y="'+(y+5+Math.floor(j/2)*10)+'" width="4" height="6" fill="#ffcd88"/>'
+   lights+='<path d="M'+(x+8)+' 291l-4 33 8-7z" fill="#efaa7e" opacity=".25"/>'
+ }
+ return `<svg class="scene" viewBox="0 0 400 376" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172442"/><stop offset=".43" stop-color="#52598c"/><stop offset=".7" stop-color="#fc967e"/><stop offset="1" stop-color="#ffc995"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#e79a89"/><stop offset=".4" stop-color="#767398"/><stop offset="1" stop-color="#283658"/></linearGradient></defs>
+ <rect width="400" height="376" fill="url(#sky)"/>${stars}
+ <circle cx="314" cy="147" r="44" fill="#f8c99a" opacity=".12"/><circle cx="314" cy="147" r="29" fill="#ffebba"/>
+ <path d="M0 197Q52 180 104 194L20 202M257 162q33-11 110-1l-46 5M0 224q75-24 139-11t155-4q60-22 106-12v90H0" fill="#ffccaa" opacity=".42"/>
+ <path d="M0 248l40-41 28 14 13-27 56 41 40-12 30 18 45-16 20 9 80-30 48 10v65H0" fill="#807096"/>
+ ${buildings}<rect y="277" width="400" height="99" fill="url(#water)"/>${lights}
+ <path d="M0 262H400V305H377C376 263 292 263 290 305H265C261 256 139 256 135 305H109C108 263 24 263 22 305H0Z" fill="#242f51"/>
+ <path d="M0 261H400" stroke="#fdc692" stroke-width="2"/>
+ ${[20,120,278,375].map(x=>'<path d="M'+x+' 261v-21" stroke="#283353" stroke-width="2"/><circle cx="'+x+'" cy="239" r="4" fill="#ffe1a0"/>').join('')}
+ <path d="M-5 318Q56 302 123 341T267 354Q337 309 405 309V380H0" fill="#1d2947"/>
+ <path d="M0 148C39 112 81 126 78 158S31 152 51 142Q89 123 145 171" fill="none" stroke="#fff4e3" stroke-width="1.6" stroke-dasharray="4 6"/>
+ <g transform="translate(200 176) rotate(-12)">
+ <rect x="-58" y="-35" width="116" height="75" rx="5" fill="#efc7a6"/><path d="M-58 40l55-46 61 46" fill="#fff0d4"/><path d="M-58-35L0 15 58-35" fill="#fff9ee"/>
+ <circle cy="9" r="14" fill="#ae423c"/><path d="M0 16l-7-7c-5-8 4-11 7-5 4-6 12-3 7 5z" fill="#ffd7a5"/></g>
+ <path d="M0 350Q88 371 184 356T400 348V380H0" fill="var(--paper)"/></svg>`
+}
+
+const sections=['Гигиена','Уборка и быт','Книги','Спорт и закаливание','Семья и детство','Переписка и поддержка','Споры и доверие','Обещания и помощь']
+const questions=`Как часто вы чистите зубы?
+Как часто вы принимаете душ?
+Используете ли вы влажную туалетную бумагу?|Да|Нет|Использую биде
+Вы сами убираетесь дома?|Да|Нет
+Как часто вы сами убираетесь дома?
+Вы вытираете пыль?|Да|Нет
+Когда и как часто вы заправляете кровать?
+Читаете ли вы книги?|Да|Нет
+Какие книги вы читаете?
+Какие книги планируете прочитать?
+Занимаетесь ли вы спортом?|Да|Нет
+Какими видами спорта вы занимаетесь?|Бег|Силовые тренировки|Фитнес|Плавание|Велоспорт|Йога|Пилатес|Лыжи|Единоборства|Футбол|Волейбол|Баскетбол|Теннис|Другое
+Где вы тренируетесь?|В спортзале|Самостоятельно дома|На улице|В бассейне|На стадионе|В другом месте
+Закаляетесь ли вы холодной водой?|Сейчас закаляюсь|Сейчас у меня перерыв, потом продолжу|Есть опыт, подумываю начать снова|Есть опыт, пока не планирую возобновлять|Хочу попробовать впервые|Опыта нет и пока не планирую начинать`.split('\n').map(q=>q.split('|'))
+const optional=new Set([9,10])
+let account
+function settings(){
+ show('Настройки профиля',`<label class="field">Псевдоним<input id="nickname" maxlength="40" value="${escapeText(account.name)}"></label>
+ <label class="field">Возраст<input id="age" maxlength="3" inputmode="numeric" value="${escapeText(account.age)}"></label>
+ <label class="field">Город<input id="homeCity" maxlength="80" value="${escapeText(account.city)}"></label>
+ <label class="field">Пол<select id="gender">${['Не указывать','Женский','Мужской'].map(v=>'<option '+(account.gender===v?'selected':'')+'>'+v+'</option>').join('')}</select></label>
+ <label class="field">Поиск по умолчанию<select id="scope">${['В моём городе','В моём регионе','По всей России'].map(v=>'<option '+(account.scope===v?'selected':'')+'>'+v+'</option>').join('')}</select></label>
+ <h3>Рост и вес · по желанию</h3>
+ <p class="minor">Введено вами. Видно только вам. В макете используйте вымышленные значения.</p>
+ <label class="field">Рост, см<input id="heightCm" inputmode="decimal" maxlength="5" value="${escapeText(account.heightCm)}"></label>
+ <label class="field">Вес, кг<input id="weightKg" inputmode="decimal" maxlength="5" value="${escapeText(account.weightKg)}"></label>
+ <p class="error" id="settingsError" role="alert"></p>${button('Сохранить','saveAccount')}`)
+}
+const topicsList=['Город','Книги','По душам','Увлечения']
+let searchPoint=null, selectedTopic=0
+const people=[
+ ['Север','5–15 км','Обычно отвечает вечером','Пешие прогулки и тихие места','Вчера я вышел на остановку раньше и нашёл во дворе старую яблоню с качелями. Теперь думаю, сколько лет проезжал мимо.\n\nА у вас есть место, ради которого вы иногда идёте домой длинной дорогой?','Вы оба любите открывать новые места в городе.','pin'],
+ ['Соня','до 5 км','Пишет по выходным','Книги, которые читают дважды','Перечитываю «Пикник на обочине». Раньше я хотела скорее узнать, что там в Зоне. Сейчас больше думаю о том, как Рэд живёт дома.\n\nУ вас было такое, что при перечитывании получалась будто другая книга?','Вам обоим интересно обсуждать поступки героев.','book'],
+ ['Маяк','15–30 км','Раз в несколько дней','Дружба на расстоянии','С одним другом мы много лет пишем друг другу только в дни рождения. Каждый раз продолжаем с того места, где остановились.\n\nКак вы понимаете, что дружба продолжается?','Вы оба готовы говорить о доверии и дружбе.','heart'],
+ ['Полынь','5–15 км','Обычно на связи вечером','Маленький сад на балконе','Второй год выращиваю зелень на северном окне. Базилик сдался, мята захватила всё. Могу рассказать, с чего начать.\n\nА что бы вы хотели вырастить?','Здесь можно обменяться опытом или задать вопрос о растениях.','spark']
+ ,['Липа','до 5 км','Пишет вечером','Прогулки у воды','Часто захожу в парк после работы. А вы любите гулять по знакомому маршруту или каждый раз меняете дорогу?','Городские прогулки','pin']
+ ,['Март','5–15 км','Пишет по субботам','Книжные находки','Я оставляю в любимых книгах билеты с поездок. А у вас есть книги, по которым можно восстановить историю своей жизни?','Книги','book']
+ ,['Нева','до 5 км','Отвечает раз в день','Тихий Петербург','Люблю смотреть, как город просыпается. С какого места вы бы начали утреннюю прогулку?','Городские прогулки','pin']
+ ,['Лён','до 5 км','По выходным','Места для прогулок','У нас за городом есть тропа вдоль реки. Какой маршрут вы бы посоветовали для воскресной прогулки?','Городские прогулки','pin']
+]
+// Вымышленные анкеты и интервалы расстояний от ориентиров в демонстрации.
+const areas=[
+ ['Тула','Кремль',0],['Тула','Центральный парк',1],['Тула','Кремль',2],['Тула','Центральный парк',3],
+ ['Москва','Парк Горького',0],['Москва','Парк Горького',1],['Санкт-Петербург','Новая Голландия',0],['Ясная Поляна','Усадьба',0]
+]
+const normalize=s=>s.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ')
+function searchArea(){
+ if(searchPoint)return [searchPoint.city,searchPoint.place].filter(Boolean).join(' · ')
+ return account.scope==='В моём городе'?account.city:account.scope+' · '+account.city
+}
+function matchesArea([city,place]){
+ const target=normalize(searchPoint?.city||account.city)
+ if(!searchPoint&&account.scope==='По всей России')return true
+ if(!searchPoint&&account.scope==='В моём регионе'&&['тула','ясная поляна'].includes(target))return ['Тула','Ясная Поляна'].includes(city)
+ return normalize(city)===target&&(!searchPoint?.place||normalize(place)===normalize(searchPoint.place))
+}
+function choosePlace(){
+ show('Где искать?',`<p>Ваш город в профиле — ${escapeText(account.city)}. Здесь можно выбрать другое место для поиска.</p>
+ <label class="field">Город или населённый пункт<input id="city" maxlength="80" list="cities" placeholder="Например, Москва" value="${escapeText(searchPoint?.city||'')}"></label>
+ <datalist id="cities">${[...new Set(areas.map(a=>a[0]))].map(city=>'<option>'+city+'</option>').join('')}</datalist>
+ <label class="field">Район или ориентир (по желанию)<input id="place" maxlength="100" placeholder="Например, Парк Горького" value="${escapeText(searchPoint?.place||'')}"></label>
+ <div class="minor">Примеры с анкетами</div><div class="row">${[4,6,0,1,7].map(i=>button(areas[i].slice(0,2).join(' · '),'preset:'+i,'chip')).join('')}</div>
+ <p id="geoError" class="error"></p>${button('Искать здесь','searchHere')}${button('Вернуться к поиску из анкеты','homeArea','link')}`)
+}
+const nav=[['start','home','Знакомство'],['login','phone','Вход и регистрация'],['profile','user','Анкета'],['match','spark','Подбор'],['inbox','mail','Письма'],['thread','pen','Переписка'],['privacy','lock','Приватность']]
+const tabs=[nav[3],nav[4],nav[2],nav[6]]
+const escapeText = s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const button=(title,a,style='main')=>`<button class="${style}" data-a="${a}">${title}</button>`
+const ib=(name,a,label)=>`<button class="iconbtn" data-a="${a}" aria-label="${label}">${icon(name)}</button>`
+const head=(title,back)=>`<div class="bar">${back?ib('back',back,'Назад'):ib('home','menu','Меню макета')}${title}${ib(dark?'sun':'moon','theme','Сменить тему')}</div>`
+const item=(i,t,s,a)=>`<button class="item" data-a="${a}"><span class="avatar">${icon(i)}</span><span>${t}<small>${s}</small></span>${icon('right')}</button>`
+const toggle=(t,s,key)=>`<div class="item"><span style="flex:1">${t}<small>${s}</small></span><button role="switch" class="switch" aria-label="${t}" aria-checked="${!!prefs[key]}" data-a="toggle:${key}"></button></div>`
+const note=t=>`<div class="note">${icon('lock')}${t}</div>`
+const pad=s=>'<div class="pad">'+s+'</div>'
+let page='start',dark=false,section=0,person=0,answers={},prefs={},letters=[],drafts=[],opened=[],blocked=[],joined=[],reported=[],sample=false,fromInbox=false
+function resetData(){
+ answers={};prefs={hide:true};letters=people.map(()=>[]);drafts=people.map(()=>'');opened=[];blocked=[];reported=[];joined=[true,true];sample=false;person=0;section=0
+ account={name:'',city:'',age:'',scope:'В моём городе',gender:'Не указывать'}
+ searchPoint=null;selectedTopic=0
+ people.forEach((_,i)=>prefs['ai'+i]=true)
+}
+resetData()
+function demo(){
+ if(!account.name)account={name:'Ива',city:'Тула',age:'31',scope:'В моём городе',gender:'Не указывать'}
+ sample=true
+}
+const sportsDetails = [12,13]
+const groups=[[1,2,3],[4,5,6,7],[8,9,10],[11,12,13,14],[],[],[],[]]
+const conditions={},captions={},hints={}
+const yes=n=>()=>answers[n]==='Да'
+conditions[5]=yes(4)
+conditions[9]=yes(8)
+conditions[12]=conditions[13]=yes(11)
+function add(group,line,when,caption,after){
+ const id=questions.push(line.split('|'))
+ optional.add(id)
+ if(when)conditions[id]=when
+ if(caption)captions[id]=caption
+ const list=groups[group]
+ if(after)list.splice(list.indexOf(after)+1,0,id)
+ else list.push(id)
+ return id
+}
+const family=add(4,'С кем вы росли большую часть детства?|С обоими родителями|С мамой|С отцом|По очереди у родителей|С другими близкими|В других условиях|В разные годы по-разному',null,'Кто был рядом')
+const lead=add(4,'Кого в семье считали главным?|Маму|Отца|Обоих на равных|Другого человека|Никого не выделяли|Со временем это менялось|Не помню')
+const decide=add(4,'Вспомните важное решение в семье. За кем осталось последнее слово?|За мамой|За отцом|Решали вместе|За другим человеком|Не помню')
+const roles=add(4,'Как распределялись решения в вашей семье?',()=>['Маму','Отца'].includes(answers[lead])&&['За мамой','За отцом','Решали вместе'].includes(answers[decide])&&questions[lead-1].indexOf(answers[lead])!==questions[decide-1].indexOf(answers[decide]))
+hints[roles]='В одном случае решение мог принять другой человек. Оба ответа можно оставить.'
+for(const [parent,to,who,withWhom,about] of [['маме','маме','маму','мамой','о маме'],['папе','отцу','отца','отцом','об отце']]){
+ const attitude=add(4,'Как вы сейчас относитесь к '+to+'?',null,'О '+parent)
+ hints[attitude]='Любой вопрос можно пропустить, в том числе если вы не знали этого родителя.'
+ add(4,'Уважаете ли вы '+who+'?|Да|Нет|В чём-то да, в чём-то нет|Трудно ответить')
+ add(4,'Скучаете ли вы по '+to+'?|Часто|Иногда|Нет|Трудно ответить')
+ const warm=add(4,'Можете вспомнить что-то хорошее из детства, связанное с '+withWhom+'?|Да|Нет|Сейчас не могу вспомнить')
+ add(4,'Что вам особенно запомнилось '+about+' в тот момент?',yes(warm))
+}
+const days='|Ни одного|1–2 дня|3–4 дня|5–6 дней|Все 7 дней|Не помню'
+add(0,'За последние 7 дней в скольких из них вы чистили зубы хотя бы дважды?'+days,null,null,1)
+add(0,'За последние 7 дней в скольких из них вы принимали душ?'+days,null,null,2)
+add(1,'Когда вы в последний раз сами убирались дома?|Сегодня или вчера|От 2 до 7 дней назад|От 8 до 30 дней назад|Больше месяца назад|Не помню',yes(4),null,5)
+add(1,'Кто обычно берёт на себя уборку дома?',()=>answers[4]==='Нет',null,4)
+add(1,'За последние 7 дней в скольких из них вы заправили кровать сразу после подъёма?'+days,null,null,7)
+add(2,'Какую книгу вы в последний раз открыли для себя и что в ней зацепило?',yes(8),null,9)
+add(2,'Если за последний месяц вы начали читать что-то из своих планов, что это было?',yes(8))
+add(3,'Сколько тренировок у вас было за последние 7 дней?|Ни одной|Одна|Две|Три|Четыре и больше|Не помню',yes(11),null,13)
+add(3,'Когда вы в последний раз закалялись холодной водой?|За последнюю неделю|От 8 до 30 дней назад|Больше 30 дней назад|Не помню',()=>questions[13].slice(1,5).includes(answers[14]))
+const pairs=[]
+function pair(group,title,usual,recent,options,examples,extra='Другой вариант'){
+ if(options.split('|').length!==examples.split('|').length)throw Error(title)
+ const a=add(group,usual+'|'+options+'|'+extra,null,title)
+ const b=add(group,recent+'|'+examples+'|'+extra+'|Такого случая не помню',()=>!!answers[a])
+ const differs=()=>answers[a]&&answers[b]&&answers[a]!==mappedAnswer(a,b)&&answers[b]!=='Такого случая не помню'&&![answers[a],answers[b]].includes(extra)
+ const c=add(group,'Что лучше описывает вас сейчас?|Мой обычный ответ|Последний случай|Оба варианта бывают часто|Пока трудно сказать',differs)
+ hints[c]='В последний раз вы поступили иначе. Это может быть исключением или новой привычкой.'
+ pairs.push({title,a,b,c,extra})
+}
+// В каждой паре примеры расположены в том же порядке, что и привычки.
+function mappedAnswer(a,b){
+ return questions[a-1][questions[b-1].indexOf(answers[b])]
+}
+pair(5,'Инициатива','Если переписка затихла, а вам хочется её продолжить, что вы обычно делаете?','Вспомните последний раз, когда вам хотелось возобновить переписку после паузы. Что вы сделали?','Пишу сразу, как вспомню|Жду пару дней и пишу|Жду письма от собеседника','Моё письмо ушло в тот же день|Моё письмо ушло через пару дней|Инициатива осталась за собеседником')
+pair(5,'Внимание к собеседнику','Как вы обычно отвечаете на длинное письмо с несколькими темами?','Как вы ответили на последнее такое письмо?','Отвечаю по каждому пункту|Выбираю одну тему и развиваю её|Делюсь похожей историей|Сначала уточняю детали','В ответе были все темы письма|Почти весь ответ был об одной теме|Основой стала моя история|В начале были уточняющие вопросы')
+pair(5,'Поддержка','Близкий человек пишет о неприятности. С чего вы обычно начинаете?','Вспомните последнее такое письмо. Что было в начале вашего ответа?','С тёплых слов|С вопроса о том, что случилось|С предложения помочь делом|С совета|С вопроса, какая поддержка нужна','«Мне очень жаль, я с тобой»|«Расскажешь, что произошло?»|«Давай я приеду и помогу»|«Попробуй вот что»|«Тебя выслушать или что-то подсказать?»')
+const wish=add(5,'Когда вы сами делитесь неприятностью, чего вам хочется в первую очередь?|Тёплых слов|Чтобы меня расспросили|Помощи делом|Совета|Чтобы спросили, что мне нужно|Другого')
+pair(6,'Несогласие','Если вы не согласны с близким человеком, как обычно начинается разговор?','Вспомните последнее разногласие. С чего начался ваш ответ?','С вопроса о его доводах|Со своих аргументов|С предложения взять паузу|С предложения сменить тему','«А почему ты так думаешь?»|«Я вижу это иначе, потому что…»|«Давай вернёмся к этому позже»|«Давай о другом»')
+pair(6,'Собственная ошибка','Когда вы уже после разговора понимаете, что ошиблись в споре, что обычно делаете первым делом?','Когда вы в последний раз обнаружили свою ошибку уже после разговора, что вы сделали?','Самостоятельно возвращаюсь к теме|Говорю об ошибке при следующем разговоре|Исправляю последствия без обсуждения|Оставляю всё как есть','Мне пришлось специально связаться с человеком|Об этом зашла речь при следующем разговоре|Удалось всё исправить без разговора|Всё осталось как было')
+pair(6,'Чужое доверие','Близкий человек рассказал вам что-то личное. Как вы обычно поступаете, если хочется спросить у кого-то совета?','Вспомните последний раз, когда вам хотелось спросить у кого-то совета по такой истории. Как вы поступили?','Оставляю это между нами|Сначала спрашиваю разрешения|Пересказываю без имён и деталей|Обсуждаю с тем, кому доверяю','История осталась между нами|Сначала удалось получить разрешение|В пересказе не было узнаваемых деталей|Обсудили историю с доверенным человеком')
+pair(7,'Договорённости','Если вы понимаете, что опоздаете на встречу, когда обычно предупреждаете?','Вспомните последнее опоздание. Когда вы предупредили человека?','Как только стало понятно|В назначенное время|После вопроса от человека|Объясняю при встрече','Сразу, как стало ясно, что не успеваю|К началу встречи|В ответ на «Ты где?»|Уже при встрече')
+pair(7,'Обещания','Если вы обещали помочь и планы изменились, что обычно делаете?','В последний раз, когда планы помешали выполнить обещание, что вы сделали?','Предлагаю другое время|Ищу замену|Меняю свои планы ради обещания|Сообщаю, что не смогу|Жду, пока меня спросят','«Давай лучше завтра?»|«Поищу, кто сможет вместо меня»|Удалось изменить планы и помочь|«Прости, у меня не получится»|Ответил(а) только после напоминания')
+pair(7,'Помощь близким','Когда близкий человек говорит, что устал и ничего не успевает, что вы обычно делаете?','Вспомните последний такой разговор. Как вы отреагировали?','Беру на себя конкретное дело|Спрашиваю, чем помочь|Даю выговориться|Жду прямой просьбы','Часть дел перешла ко мне|«Что я могу взять на себя?»|Человек выговорился, я слушал(а)|Я ждал(а) просьбы о помощи')
+function visibleQuestions(group){
+ return (group===undefined?groups.flat():groups[group]).filter(n=>!conditions[n]||conditions[n]())
+}
+function clearHidden(){
+ for(const n of groups.flat())if(conditions[n]&&!conditions[n]())delete answers[n]
+ if(!answers[12]?.includes('Другое'))delete answers.otherSport
+}
+function portrait(){
+ const lines=pairs.map(({title,a,b,c,extra})=>{
+  const x=answers[a],y=mappedAnswer(a,b),choice=answers[c]
+  if(!x||!y||[x,y].includes(extra)||answers[b]==='Такого случая не помню')return ''
+  const result=x===y?x:choice===questions[c-1][1]?x:choice===questions[c-1][2]?y:choice===questions[c-1][3]?x+' / '+y:''
+  return result?'<div class="question"><b>'+title+'</b><p>'+escapeText(result)+'</p><small>'+(x===y?'Обычный ответ совпал с последним случаем':'По вашему уточнению')+'</small></div>':''
+ }).join('')
+ show('Мои привычки',note('Эту сводку видите только вы. Совпадение двух ответов не доказывает их правдивость.')+(lines||'<p>Ответьте на вопросы о привычках и последних случаях в разделах 6–8. Различия можно уточнить.</p>')+(answers[wish]?'<p><b>Какой поддержки мне хочется</b><br>'+escapeText(answers[wish])+'</p>':''))
+}
+function answered(n){
+ const value=answers[n]
+ if(!Array.isArray(value))return Boolean(value?.trim())
+ if(n===12&&value.includes('Другое')&&!answers.otherSport?.trim())return false
+ return value.length>0
+}
+const total=()=>visibleQuestions().filter(answered).length
+const missingQuestion=group=>visibleQuestions(group).find(n=>!optional.has(n)&&!answered(n))
+function routes(){
+ return nav.map(([a,i,t])=>button(icon(i)+t,'jump:'+a,'route '+(a===page?'on':''))).join('')
+}
+function show(title,html){
+ $('modal').innerHTML='<div class="spread"><h2>'+title+'</h2>'+ib('close','close','Закрыть')+'</div>'+html
+ if(!$('modal').open)$('modal').showModal()
+ $('modal').scrollTop=0
+}
+function welcome(){
+ return `<div class="welcome"><div class="hero">${landscape()}<h1 class="word">Люция</h1></div><div class="intro"><h1>Знакомство начинается<br>с письма</h1><p class="minor">Найдите собеседника рядом по интересам<br>и узнайте друг друга по переписке.</p>${button('Войти по телефону','login')}${button('Посмотреть пример письма','example','link')}<div class="quiet">18+ · Макет с вымышленными данными</div></div></div>`
+}
+function auth(){
+ if(page==='login')return head('Вход или регистрация','start')+pad(`<div class="smallscene">${landscape()}</div><h2>Ваш номер</h2><p class="minor">Для входа и восстановления доступа. Собеседники его не увидят.</p><label class="field">Демонстрационный номер<input readonly value="+7 (000) 000-00-00"></label><label class="check"><input type="checkbox" id="adult">Мне уже исполнилось 18 лет</label><label class="check"><input type="checkbox" id="terms">Я принимаю правила общения</label>${button('Правила и приватность','terms','link')}<div class="error" id="err" role="status"></div>${button('Получить код','sendCode')}<p class="demo">В макете SMS не отправляется</p>${button('Нет доступа к номеру','restore','link')}`)
+ return head('Проверка номера','login')+pad(`<h2>Введите код</h2><p>Для номера +7 (000) 000-00-00</p><p class="note">Тестовый код <b>246810</b>. Можно подставить его одной кнопкой.</p><input class="code" id="code" aria-label="Код из SMS" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="······"><div class="error" id="err" role="status"></div>${button('Подставить тестовый код','fill','link')}${button('Продолжить','verify')}${button('Изменить номер','login','link')}`)
+}
+function profile(){
+ return head('Моя анкета')+pad(`<h2>${escapeText(account.name||'Давайте знакомиться')}</h2>${item("user","Настройки профиля",escapeText(account.city||"Псевдоним, возраст, город и пол"),"account")}<p class="minor">${sample?'Демо · ':''}Ответов ${total()} из ${visibleQuestions().length}</p><div class="progress"><div style="width:${total()/visibleQuestions().length*100}%"></div></div>${sections.map((s,i)=>item(['shield','home','book','spark','heart','book','shield','heart'][i],s,visibleQuestions(i).filter(answered).length+' из '+visibleQuestions(i).length+(i<2?' · Личное':i>=4?' · По желанию':''),'section:'+i)).join('')}<div class="stack">${button('Мои привычки','portrait','alt')}${button('Как меня видят','preview','alt')}${button('Перейти к подбору','match')}</div>${button('Подтвердить личность','id','link')}`)
+}
+function quiz(){
+ const fields=visibleQuestions(section).map(n=>{
+ const [q,...opts]=questions[n-1]
+ const val=answers[n]||''
+ const multiple=sportsDetails.includes(n)
+ const choices=opts.map((op,i)=>{
+  const selected=multiple?val.includes(op):val===op
+  return `<button class="chip ${selected?'chosen':''}" aria-pressed="${selected}" data-a="answer:${n}:${i}">${op}</button>`
+ }).join('')
+ let input=opts.length?'<div class="row">'+choices+'</div>':`<input data-q="${n}" aria-label="${q}" maxlength="180" value="${escapeText(val)}">`
+ if(n===12&&val.includes('Другое')){
+  input+='<label class="field">Укажите вид спорта<input data-q="otherSport" maxlength="100" value="'+escapeText(answers.otherSport)+'"></label>'
+ }
+ const number=visibleQuestions().indexOf(n)+1
+ return `${captions[n]?'<h2>'+captions[n]+'</h2>':''}<div class="question"><b>${number}. ${q}</b>${optional.has(n)?'<small> По желанию</small>':''}${multiple?'<div class="quiet">Можно выбрать несколько вариантов</div>':''}${hints[n]?'<p class="minor">'+hints[n]+'</p>':''}${input}</div>`
+ }).join('')
+ const intro=section===4?'Личный раздел. Можно пропустить целиком. Ответы о семье не попадают в сводку и не влияют на подбор.':section>=5?'Сравните привычку с последним случаем. Выберите самый близкий вариант. Эти вопросы можно пропустить.':'Дополнительные вопросы можно пропустить.'
+ return head('Раздел '+(section+1)+' из '+sections.length,'profile')+pad('<h2>'+sections[section]+'</h2>'+note(intro+' В макете используйте вымышленные ответы. Они исчезнут при перезагрузке.')+fields+'<div class="error" id="err"></div><div class="bottom">'+button(section===sections.length-1?'Завершить анкету':'Следующий раздел','next')+button('Вернуться к разделам','profile','link')+'</div>')
+}
+
+function match(){
+ const missing=missingQuestion()
+ if(!account.name||!account.city||!account.age)return head('Подбор')+pad('<h2>Настройки профиля</h2><p>Для поиска укажите псевдоним, город и возраст.</p>'+button('Заполнить профиль','account')+button('Открыть готовый пример','example','link'))
+ if(!sample&&missing)return head('Подбор')+pad('<h2>Заполните анкету</h2>'+button('Продолжить','section:'+groups.findIndex(ids=>ids.includes(missing))))
+ const allowed=areas.map((a,i)=>matchesArea(a)&&!blocked[i])
+ const topics=topicsList.map((t,j)=>button(t,'topic:'+j,'chip '+(selectedTopic===j?'chosen':''))).join('')
+ const top=head('Знакомства')+pad(`<h2>О чём поговорим?</h2><p class="minor">Поиск по теме и месту · Демо</p><div class="row">${topics}</div>${button(icon('pin')+escapeText(searchArea()),'geo','link')}${button('Выбрать город или место','geo','alt')}`)
+ if(prefs.pause)return top+pad(note('Поиск на паузе.')+button('Возобновить','toggle:pause'))
+ const result=areas.findIndex((area,i)=>allowed[i]&&area[2]===selectedTopic)
+ if(result<0){
+  const available=topicsList.filter((t,j)=>areas.some((area,i)=>allowed[i]&&area[2]===j))
+  return top+pad(note(available.length?'Здесь есть примеры по темам «'+available.join('», «')+'».':'Для этого места в макете пока нет анкет. Выберите другой город или уберите ориентир.'))
+ }
+ person=result
+ const [name,km,pace,topic,text,,i]=people[person]
+ const location=searchPoint?.place?km+' от ориентира':areas[person][0]
+ return top+pad(`<div class="card"><div class="spread"><div><h3>${name} · ${location}</h3><small>${pace}</small></div><div class="stamp">${icon(i)}</div></div><div class="label">${topic}</div><div class="letter">${text}</div></div>${button(letters[person].length?'Открыть переписку':'Ответить письмом','respond')}${button('Как работает подбор','why','link')}`)
+}
+function inbox(){
+ return head('Почтовый ящик')+pad('<h2>Письма</h2><p class="minor">Личные переписки</p>'+people.map(([name,km,pace,topic,,,i],j)=>joined[j]&&!blocked[j]?item(i,name+(drafts[j]?' · Черновик':''),topic+(letters[j].length?' · Отправлено':' · Входящее'),'thread:'+j):'').join('')+note('В уведомлении на телефоне будет только «Вам письмо».')+button('Найти собеседника','match','alt'))
+}
+function thread(){
+ const [name,km,pace,topic,text]=people[person]
+ return head(name+' · '+areas[person][0],fromInbox?'inbox':'match')+pad(`<div class="spread">${button('Доступ и жалоба','access','chip')}${button('ИИ-фильтр '+(prefs['ai'+person]?'вкл.':'выкл.'),'filter','chip')}</div><p class="quiet">${pace} · ${topic}</p>${note('В макете ИИ имитируется. Передать письмо на проверку можно через меню «Доступ и жалоба».')}<div class="card"><div class="letter">${text}</div><p class="sign">${name}</p></div>${letters[person].map(t=>'<div class="card mine"><small>Вы · В макете</small><div class="letter">'+escapeText(t)+'</div></div>').join('')}<label class="field">Ваше письмо<textarea id="draft" rows="4" placeholder="Напишите пару строк…">${escapeText(drafts[person])}</textarea></label><div class="error" id="err"></div>${button(icon('pen')+'Проверить пунктуацию','edit','link')}${button('Отправить в макете','send')}${button('Фото и контакты','access','link')}`)
+}
+function privacy(){
+ return head('Настройки')+pad('<h2>Приватность</h2>'+note('Это демонстрация настроек. Реальную защиту экрана и данных нужно реализовать в Android.')+toggle('Пауза в знакомствах','Получать письма от знакомых','pause')+toggle('Скрывать возраст','Видимость в карточке','hide')+toggle('Вход по биометрии','Разблокировка на этом устройстве','bio')+toggle('Тёмная тема','Для чтения вечером','dark')+
+ item('shield','Подтверждение личности','По желанию · Не подключено','id')+item('photo','Доступ к фото',people.filter((_,i)=>opened[i]).length+' собеседников','photos')+item('phone','Устройства и вход','Этот телефон · Демо','devices')+item('lock','Защита переписки','Правила и ограничения','terms')+people.map(([n],i)=>blocked[i]?item('user',n,'Разблокировать','unblock:'+i):'').join('')+button('План подключения сервисов','plan','link')+button('Сбросить макет','reset','link'))
+}
+function render(keep=false){
+ const scroll=$('view').scrollTop
+ $('phone').className='phone'+(dark?' dark':'')+(['start','login','code'].includes(page)?' auth':'')
+ $('routes').innerHTML=routes()
+ const screens={start:welcome,login:auth,code:auth,profile,quiz,match,inbox,thread,privacy}
+ $('view').innerHTML=screens[page]()
+ $('tabs').innerHTML=['profile','match','inbox','privacy'].includes(page)?tabs.map(([a,i,t])=>button(icon(i)+t,a,page===a?'active':'')).join(''):''
+ $('view').scrollTop=keep?scroll:0
+}
+function go(next){page=next;render()}
+function bottom(){ $('view').scrollTop=$('view').scrollHeight }
+function access(){
+ const n=people[person][0]
+ show('Доступ · '+n,`<p>Только для этой переписки. Используется условное фото без загрузки личных файлов.</p>${item('photo',opened[person]?'Закрыть моё фото':'Открыть моё фото',opened[person]?'Доступ открыт до отзыва':'Сейчас доступ закрыт','photo')}${item('phone','Поделиться контактом','Только тестовая карточка','contact')}${item('shield',reported[person]?'Обращение принято в макете':'Передать на проверку','Выбрать письма для модератора','report')}${item('lock','Заблокировать','Закрыть доступ и прекратить общение','block')}`)
+}
+function plan(){
+ show('Вход и подключения',`<p>План для Android. Все действия в этом файле локальные. Пример номера, код, профили и диалоги вымышлены. При обновлении страницы данные сбрасываются.</p>
+ <h3>1 · Первый вход и возвращение</h3><p>Подключить провайдера SMS для российских номеров, оформить имя отправителя и шаблон сообщения. Сервер запрашивает отправку, проверяет срок и одноразовость кода, ограничивает частоту попыток. Для автоподстановки на совместимых устройствах — <a href="https://developer.android.com/identity/sms-retriever">SMS Retriever</a>. Ручной ввод доступен всегда.</p>
+ <p>Один вход для новичка и постоянного пользователя. Только после проверки номера сервер возвращает текущий этап анкеты или почтовый ящик. Проверка номера показывает доступ к нему. Возраст 18+ в макете заявляет пользователь.</p>
+ <h3>2 · Доступ и потеря телефона</h3><p>На доверенном устройстве предложить создать ключ входа через <a href="https://developer.android.com/identity/passkeys">Credential Manager</a>. Понадобятся домен, привязка к подписанному приложению и серверная проверка ключа. Биометрия для локальной разблокировки — отдельная настройка. Для каждого устройства — своя отзываемая сессия.</p>
+ <p>Для нового устройства с существующим профилем предусмотреть подтверждение с доверенного устройства, ключ входа или заранее выданный код восстановления. При утрате всех способов — отдельная процедура поддержки. Одной SMS на перевыпущенный номер недостаточно для доступа к старым письмам. При сквозном шифровании отдельно спроектировать восстановление ключей истории.</p>
+ <h3>3 · Добровольная отметка</h3><p>Запросить условия подключения ЕСИА или <a href="https://dev.max.ru/docs/digital-id">Цифрового ID</a> для онлайн-сервиса знакомств. Согласовать минимальный набор атрибутов и порядок отзыва. Доступ пока не подтверждён. Отказ от проверки сохраняет доступ к переписке.</p>
+ <h3>4 · Сервер и данные</h3><p>Российская инфраструктура, API, PostgreSQL, отдельное закрытое хранилище фото и управление ключами. Разделить данные входа и публичные профили. Город выбирать вручную, приблизительную геолокацию запрашивать по желанию. Запретить выгрузку телефонной книги. Для уведомлений подключить Android push-провайдера с нейтральным текстом.</p>
+ <p>До работы с реальными данными проверить основание авторизации и статус сервиса по <a href="https://www.consultant.ru/document/cons_doc_LAW_61798/78b773a28f3ad19eb234697b20ab1d48c09f748a/">ст. 8</a> и <a href="https://www.consultant.ru/document/cons_doc_LAW_61798/9ab7abe2b9fe407f507610f7e6e14a951d575585/">ст. 10.1 закона № 149-ФЗ</a>, цели, объём и хранение персональных данных по <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/">закону № 152-ФЗ</a>.</p>
+ <h3>5 · Приёмка</h3><p>Проверить новый и повторный вход, неверный и просроченный коды, смену номера, потерю устройства, отзыв сессии, отсутствие текста в push и логах, возврат к черновику, запрет фото для третьего лица, жалобу с выбранными письмами. Проверить защиту экрана на реальных телефонах.</p>`)
+}
+function dialogAction(a){
+ const name=people[person][0]
+ switch(a){
+ case 'menu':show('Макет Люции',routes()+button('Что подключить','plan','link')+button('Сбросить','reset','link'));break
+ case 'plan':plan();break
+ case 'reset':show('Начать заново?', '<p>Удалить все изменения, внесённые в макет за этот сеанс?</p>'+button('Сбросить','clear'));break
+ case 'terms':show('Правила и приватность','<p>Для взрослых 18+. Уважайте границы собеседника. Запрещены угрозы, спам, мошенничество и разглашение чужих писем.</p><p>Приложение задумано с защитой экрана и ограничением копирования. Браузерный макет не блокирует снимки экрана. Вводите только вымышленные данные. Они хранятся в памяти открытой страницы.</p><p>Это пример текста для демонстрации.</p>');break
+ case 'restore':show('Вернуть доступ','<p>Для существующего аккаунта потребуется настроенный способ восстановления.</p>'+item('phone','Доверенный телефон','Одобрить вход на старом устройстве','recovery')+item('lock','Ключ входа или резервный код','Если сохранён заранее','recovery')+button('Как устроено восстановление','plan','link'));break
+ case 'recovery':show('Демонстрация восстановления','<p>В приложении здесь будет проверка права доступа. Подключение авторизации описано в плане. В макете можно открыть пример почтового ящика.</p>'+button('Демо почты','jump:inbox'));break
+ case 'id':show('Подтвердить личность','<p>Проверка добровольная. Собеседник увидит только отметку о подтверждении. Она не даёт приоритета в подборе.</p><p>Подключение Госуслуг требует согласования. Данные и документы здесь не запрашиваются.</p>'+button('Продолжить без проверки','close'));break
+ case 'preview':show('Как меня видят','<p><b>'+escapeText(account.name||'Ваш псевдоним')+'</b>'+(!prefs.hide&&account.age?' · '+escapeText(account.age)+' лет':'')+'</p><p>'+escapeText(account.city)+'</p><p class="minor">Фото скрыто. Телефон и ответы о гигиене закрыты. Расстояние зависит от собеседника.</p>');break
+ case 'why':show('Почему это письмо','<p>В макете используются вымышленные анкеты. Выбор зависит от места и темы переписки. Расстояния от ориентиров условные. Геолокация телефона не запрашивается.</p>');break
+ case 'geo':choosePlace();break
+ case 'devices':show('Вход и устройства','<p>Этот телефон · Тестовый сеанс</p>'+button('Настроить восстановление','restore','link')+button('Выйти из демо','reset'));break
+ case 'photos':show('Кто видит фото',opened.some(Boolean)?people.map(([n],j)=>opened[j]?item('photo',n,'Отозвать доступ','revoke:'+j):'').join(''):'<p>Доступ закрыт для всех. Его можно открыть в конкретной переписке.</p>');break
+ case 'access':access();break
+ case 'photo':show(opened[person]?'Закрыть фото?':'Открыть фото?', '<p>'+name+' · '+(opened[person]?'Дальнейший просмотр будет закрыт.':'Собеседник получит доступ к вашему фото до отзыва. Макет меняет только статус доступа.')+'</p>'+button('Подтвердить','grant'));break
+ case 'contact':show('Поделиться контактом','<p>Только для собеседника «'+name+'». Адресная книга не нужна.</p><p><b>@primer_lucia_demo</b> · Условный контакт</p>'+button('Отправить пример','share'));break
+ case 'filter':show('Защита в диалоге','<p>Планируется локальное предупреждение о просьбах перевести деньги, сообщить код и о нежелательных сообщениях. Настройка действует только для этой переписки. Жалоба отправляется отдельно вручную.</p><p>В макете анализатор не подключён.</p>'+button(prefs['ai'+person]?'Отключить для себя':'Включить','toggle:ai'+person));break
+ case 'block':show('Заблокировать?', '<p>Диалог с «'+name+'» будет скрыт, доступ к фото закрыт. Блокировку можно снять в настройках.</p>'+button('Заблокировать','blocked'));break
+ case 'report':show('Выберите письма','<p>Модератору будут переданы только отмеченные письма. Собеседник получит уведомление о проверке. В макете отправка имитируется.</p>'+[people[person][4],...letters[person]].map(t=>'<label class="check"><input type="checkbox" name="report"><span style="overflow-wrap:anywhere;min-width:0">'+escapeText(t)+'</span></label>').join('')+'<p class="error" id="reportError"></p>'+button('Передать на проверку','submitReport'));break
+ case 'edit':{
+ const t=drafts[person].trim()
+ const suggestion=t?t.replace(/^привет\s+/i,'Привет, ').replace(/\s+но\s+/g,', но ').replace(/([^.!?…])$/,'$1.'):'Привет, я тоже люблю гулять по вечерам.'
+ show('Пунктуация','<p>Пример локальной правки по простым правилам. Нейросеть не подключена.</p><p style="overflow-wrap:anywhere">'+escapeText(suggestion)+'</p>'+button(t?'Применить':'Вставить пример','applyEdit'))
+ $('modal').querySelector('[data-a="applyEdit"]').onclick=()=>{drafts[person]=suggestion;$('draft').value=suggestion}
+ break}
+ }
+}
+
+document.addEventListener('input',e=>{
+ if(e.target.dataset.q){answers[e.target.dataset.q]=e.target.value;sample=false}
+ if(e.target.id==='draft')drafts[person]=e.target.value
+})
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-a]')
+ if(!target)return
+ const [a,k,j]=target.dataset.a.split(':')
+ if(a==='submitReport'&&!$('modal').querySelector('input:checked')){
+  $('reportError').textContent='Отметьте хотя бы одно письмо.';return
+ }
+ if(a==='preset'){
+  $('city').value=areas[k][0];$('place').value=areas[k][1];return
+ }
+ if(a==='searchHere'){
+  const city=$('city').value.trim(),place=$('place').value.trim()
+  if(!city){$('geoError').textContent='Укажите город или населённый пункт.';return}
+  searchPoint={city,place}
+ }
+ if(a==='saveAccount'){
+  const name=$('nickname').value.trim(),city=$('homeCity').value.trim(),age=$('age').value.trim()
+  if(!name||!city||!/^\d{2,3}$/.test(age)||+age<18){$('settingsError').textContent='Укажите псевдоним, город и возраст от 18 лет.';return}
+  const heightCm=$('heightCm').value.trim(),weightKg=$('weightKg').value.trim()
+  for(const value of [heightCm,weightKg]){
+   if(value&&(!/^\d{1,3}([.,]\d)?$/.test(value)||Number(value.replace(',','.'))<=0)){
+    $('settingsError').textContent='Укажите положительное число с точностью до десятых или оставьте поле пустым.'
+    return
+   }
+  }
+  account={name,city,age,scope:$('scope').value,gender:$('gender').value,heightCm,weightKg}
+  sample=false
+ }
+ $('modal').close()
+ switch(a){
+ case 'close':case 'applyEdit':break
+ case 'clear':resetData();dark=false;go('start');break
+ case 'theme':dark=!dark;prefs.dark=dark;$('phone').classList.toggle('dark',dark);target.innerHTML=icon(dark?'sun':'moon');break
+ case 'jump':
+ if(!total()&&['match','inbox','thread'].includes(k))demo()
+ if(k==='thread'){person=people.findIndex((_,i)=>!blocked[i]);if(person<0){person=0;go('privacy');break}joined[person]=true;fromInbox=true}
+ go(k);break
+ case 'sendCode':
+ if(!$('adult').checked||!$('terms').checked){$('err').textContent='Подтвердите возраст и принятие правил.';break}
+ go('code');break
+ case 'fill':$('code').value='246810';break
+ case 'verify':
+ if($('code').value!=='246810'){$('err').textContent='Проверьте код. Для примера введите 246810.';break}
+ go(missingQuestion()?'profile':'inbox');break
+ case 'example':demo();person=0;go('match');break
+ case 'account':settings();break
+ case 'saveAccount':render();break
+ case 'portrait':portrait();break
+  case 'section':section=Number(k);go('quiz');break
+ case 'answer':{
+ const n=Number(k),op=questions[n-1][Number(j)+1]
+ if(sportsDetails.includes(n)){
+  if(answers[11]!=='Да')break
+  const values=new Set(answers[n]||[])
+  if(values.has(op))values.delete(op)
+  else values.add(op)
+  answers[n]=[...values]
+  if(n===12&&!values.has('Другое'))delete answers.otherSport
+ }else{
+  if(optional.has(n)&&answers[n]===op)delete answers[n]
+  else answers[n]=op
+  for(const {a,b,c} of pairs)if(n===a||n===b)delete answers[c]
+  if(n===lead||n===decide)delete answers[roles]
+ }
+ clearHidden()
+ sample=false
+ render(true);break}
+ case 'next':
+ if(missingQuestion(section)){
+  $('err').textContent=missingQuestion(section)===12&&answers[12]?.includes('Другое')?'Укажите свой вид спорта или снимите отметку «Другое».':'Ответьте на оставшиеся обязательные вопросы.'
+  break
+ }
+ if(section===sections.length-1)go('profile');else{section++;go('quiz')}break
+ case 'topic':selectedTopic=Number(k);render();break
+ case 'homeArea':searchPoint=null;render();break
+ case 'searchHere':render();break
+ case 'respond':fromInbox=false;joined[person]=true;go('thread');bottom();break
+ case 'thread':person=Number(k);fromInbox=true;go('thread');break
+ case 'send':
+ if(!drafts[person].trim()){$('err').textContent='Напишите несколько слов.';break}
+ letters[person].push(drafts[person]);drafts[person]='';render();bottom();break
+ case 'share':letters[person].push('Мой контакт · @primer_lucia_demo');render();bottom();break
+ case 'grant':opened[person]=!opened[person];access();break
+ case 'revoke':opened[k]=false;render();dialogAction('photos');break
+ case 'blocked':blocked[person]=true;opened[person]=false;go('inbox');break
+ case 'unblock':blocked[k]=false;render(true);break
+ case 'submitReport':reported[person]=true;show('Пример проверки','<p>Собеседник увидит «Часть переписки передана на проверку». В демонстрации письма остались на устройстве.</p>');break
+ case 'toggle':prefs[k]=!prefs[k];dark=!!prefs.dark;render(true);break
+ case 'start':case 'login':case 'profile':case 'match':case 'inbox':case 'privacy':go(a);break
+ default:dialogAction(a)
+ }
+})
+$('brand').innerHTML='<svg width="35" height="35" viewBox="0 0 32 32" fill="none" stroke="#fff1d8" stroke-width="1.7"><rect x="3" y="7" width="26" height="19" rx="3"/><path d="M4 9l12 10L28 9"/><path fill="#f3ae90" stroke="none" d="M16 23l-5-5c-3-5 3-7 5-3 2-4 8-2 5 3z"/></svg>'
+render()
+</script></body></html>
